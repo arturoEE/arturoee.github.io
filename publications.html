@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — Arturo di Girolamo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="publications">
+
+<header class="cols" id="site-header"></header>
+
+<main>
+  <section class="pubs" id="pubs"></section>
+</main>
+
+<footer class="cols" id="site-footer"></footer>
+
+<script src="site.js"></script>
+<script>
+/* ------------------------------------------------------------
+   EDIT YOUR PUBLICATIONS HERE (newest first).
+   Add an entry by copying one of the blocks below.
+   `link` is optional: leave it out and the title shows as plain text.
+   ------------------------------------------------------------ */
+const publications = [
+  {
+    year: "2026", type: "Conference paper",
+    title: "A 1nJ.mmHg² RDC Using a Double-Settling RC Bridge and a Common-Mode Cancelling Series-Parallel Amplifier for Implantable Pressure and Strain Monitoring",
+    authors: "Tim Keller, Arturo di Girolamo, Yiyang Chen, Hesam Omdeh Ghiasi, Donguk Seo, Yoonmyung Lee, Taekwang Jang",
+    venue: "IEEE Custom Integrated Circuits Conference",
+    link: "https://doi.org/10.1109/CICC65509.2026.11509478"
+  },
+  {
+    year: "2025", type: "Conference paper",
+    title: "An Event-Based Line Sensor with Configurable Antagonistic Center Surround",
+    authors: "Arturo di Girolamo, Christian Metzner, Özcan Urhan",
+    venue: "IEEE International Symposium on Circuits and Systems"
+  },
+  {
+    year: "2024", type: "Conference paper",
+    title: "Magnetic Particle Spectroscopy (MPS)-Based Bioassays",
+    authors: "Kai Wu, Vinit Kumar Chugh, Venkatramana D. Krishna, Arturo di Girolamo, Yongqiang Andrew Wang, Maxim C-J Cheeran, Jian-Ping Wang",
+    venue: "IEEE International Magnetic Conference"
+  },
+  {
+    year: "2023", type: "Journal article",
+    title: "Frequency and Amplitude Optimizations for Magnetic Particle Spectroscopy Applications",
+    authors: "Vinit Kumar Chugh, Arturo di Girolamo, Venkatramana D. Krishna, Kai Wu, Maxim C-J Cheeran, Jian-Ping Wang",
+    venue: "The Journal of Physical Chemistry C",
+    link: "https://arxiv.org/abs/2211.05936"
+  },
+  {
+    year: "2023", type: "Preprint",
+    title: "Portable Arbitrary Pulse Generator for Driving µCoils for Micromagnetic Neurostimulation",
+    authors: "Robert P. Bloom, Renata Saha, Zachary Sanger, Onri J. Benally, Kai Wu, Arturo di Girolamo, Walter C. Low, Theoden I. Netoff, Jian-Ping Wang",
+    venue: "bioRxiv"
+  },
+  {
+    year: "2022", type: "Journal article",
+    title: "Strength-frequency curve for micromagnetic neurostimulation through excitatory postsynaptic potentials (EPSPs) on rat hippocampal neurons and numerical modeling of magnetic microcoil (µcoil)",
+    authors: "Renata Saha, Sadegh Faramarzi, Robert P. Bloom, Onri J. Benally, Kai Wu, Arturo di Girolamo, Denis Tonini, Susan A. Keirstead, Walter C. Low, Theoden I. Netoff, et al.",
+    venue: "Journal of Neural Engineering"
+  },
+  {
+    year: "2021", type: "Journal article",
+    title: "One-Step, Wash-free, Nanoparticle Clustering-Based Magnetic Particle Spectroscopy Bioassay Method for Detection of SARS-CoV-2 Spike and Nucleocapsid Proteins in the Liquid Phase",
+    authors: "Kai Wu, Vinit Kumar Chugh, Venkatramana D. Krishna, Arturo di Girolamo, Yongqiang Andrew Wang, Renata Saha, Shuang Liang, Maxim C-J Cheeran, Jian-Ping Wang",
+    venue: "ACS Applied Materials & Interfaces"
+  },
+  {
+    year: "2021", type: "Journal article",
+    title: "Magnetic particle spectroscopy with one-stage lock-in implementation for magnetic bioassays with improved sensitivities",
+    authors: "Vinit Kumar Chugh, Kai Wu, Venkatramana D. Krishna, Arturo di Girolamo, Robert P. Bloom, Yongqiang Andrew Wang, Renata Saha, Shuang Liang, Maxim C-J Cheeran, Jian-Ping Wang",
+    venue: "The Journal of Physical Chemistry C"
+  },
+  {
+    year: "2021", type: "Journal article",
+    title: "A portable magnetic particle spectrometer for future rapid and wash-free bioassays",
+    authors: "Kai Wu, Vinit Kumar Chugh, Arturo di Girolamo, Jinming Liu, Renata Saha, Diqing Su, Venkatramana D. Krishna, Abilash Nair, Will Davies, Yongqiang Andrew Wang, et al.",
+    venue: "ACS Applied Materials & Interfaces"
+  },
+  {
+    year: "2020", type: "Conference paper",
+    title: "Magnetic particle spectroscopy-based handheld device for wash-free, easy-to-use, and solution-phase immunoassay applications",
+    authors: "Vinit K. Chugh, Kai Wu, Abilash Nair, Arturo di Girolamo, James Schealler, Hoang Vuong, Will Davies, Adam Wall, Emmet Whitely, Renata Saha, Diqing Su, Jian-Ping Wang",
+    venue: "Design of Medical Devices Conference",
+    link: "https://doi.org/10.1115/dmd2020-9054"
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+document.getElementById("pubs").innerHTML = publications.map(p => `
+  <article class="pub cols">
+    <div>${esc(p.year)}</div>
+    <div class="type">${esc(p.type)}</div>
+    <div>
+      <p>${p.link
+        ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)} <span class="arrow">↖</span></a>`
+        : esc(p.title)}</p>
+      <p class="authors">${esc(p.authors)}</p>
+      <p class="venue">${esc(p.venue)}</p>
+    </div>
+  </article>`).join("") + `
+  <div class="cols pub-note"><div></div><div></div>
+    <div><a href="https://scholar.google.com/citations?user=jmFysRIAAAAJ&hl=en" target="_blank" rel="noopener">Full list on Google Scholar <span class="arrow">↖</span></a></div>
+  </div>`;
+</script>
+</body>
+</html>

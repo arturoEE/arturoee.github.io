@@ -1,0 +1,286 @@
+/* Exposure (supplied by you), upright. */
+@font-face {
+  font-family: "Exposure";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-regular-1.woff2") format("woff2");
+  unicode-range: U+0020-007F;
+}
+@font-face {
+  font-family: "Exposure";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-regular-2.woff2") format("woff2");
+  unicode-range: U+00A0-017F;
+}
+@font-face {
+  font-family: "Exposure";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-regular-4.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Exposure";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-regular-7.woff2") format("woff2");
+  unicode-range: U+2000-20CF,U+2100-214F;
+}
+@font-face {
+  font-family: "Exposure";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-regular-8.woff2") format("woff2");
+  unicode-range: U+2190-21FF,U+25A0-25FF;
+}
+@font-face {
+  font-family: "Exposure";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-regular-9.woff2") format("woff2");
+  unicode-range: U+FB00-FB06;
+}
+
+/* Exposure Italic (supplied by you). Declared as the italic face so browsers never fake-slant it. */
+@font-face {
+  font-family: "Exposure Italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-italic-1.woff2") format("woff2");
+  unicode-range: U+0020-007F;
+}
+@font-face {
+  font-family: "Exposure Italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-italic-2.woff2") format("woff2");
+  unicode-range: U+00A0-017F;
+}
+@font-face {
+  font-family: "Exposure Italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-italic-4.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Exposure Italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-italic-7.woff2") format("woff2");
+  unicode-range: U+2000-20CF,U+2100-214F;
+}
+@font-face {
+  font-family: "Exposure Italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-italic-8.woff2") format("woff2");
+  unicode-range: U+2190-21FF,U+25A0-25FF;
+}
+@font-face {
+  font-family: "Exposure Italic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/exposure-italic-9.woff2") format("woff2");
+  unicode-range: U+FB00-FB06;
+}
+
+  :root {
+    --ink: #1c1c1c;
+    --paper: #ffffff;
+    --link-blue: #14146e;
+    --ph-light: #d9d9d6;
+    --ph-dark: #151515;
+    --gutter: 18px;
+    --italic: "Exposure Italic", "Iowan Old Style", Georgia, serif;
+    --serif: "Exposure", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  a { color: inherit; text-decoration: none; }
+  a { transition: opacity .15s ease; }
+  a:hover { opacity: .5; }
+  a:focus-visible { outline: 2px solid var(--link-blue); outline-offset: 3px; }
+
+  /* shared column grid: header, captions and footer all line up */
+  .cols {
+    display: grid;
+    grid-template-columns: 20% 28% 1fr;
+    column-gap: 0;
+    padding: 0 var(--gutter);
+  }
+
+  header.cols {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--paper);
+    grid-template-columns: 20% 28% 20% 1fr;
+    padding-top: 22px; padding-bottom: 22px;
+    align-items: center;
+  }
+  header .nav-info { color: var(--link-blue); }
+
+  html, body { min-height: 100%; }
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  main { flex: 1; padding-bottom: 40px; }
+
+  .project { margin-bottom: 56px; }
+  .images {
+    display: grid;
+    gap: 5px;
+    padding: 0 var(--gutter);
+    grid-template-columns: var(--split, 1.4fr 1fr);
+  }
+  .images.single {
+    grid-template-columns: 1fr;
+    max-width: 36%;
+  }
+  .ph {
+    position: relative;
+    aspect-ratio: var(--ratio, 16 / 10);
+    background: var(--ph-light);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(0,0,0,.45);
+    font-size: 15px;
+    overflow: hidden;
+  }
+  .ph.dark { background: var(--ph-dark); color: rgba(255,255,255,.5); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .caption { margin-top: 12px; align-items: start; }
+  .caption .title { font-size: 18px; }
+  .caption .meta { display: flex; gap: 8%; font-size: 18px; }
+  .caption .meta em { display: block; font-family: var(--italic); }
+  .caption .desc { font-size: 18px; max-width: 74ch; }
+  .arrow { font-size: .8em; }
+
+  footer.cols {
+    padding-top: 20px; padding-bottom: 24px;
+    grid-template-columns: 20% 28% 1fr auto;
+  }
+  footer .last { justify-self: end; }
+
+  /* phones: stack everything */
+  @media (max-width: 760px) {
+    .cols, header.cols, footer { grid-template-columns: 1fr 1fr; row-gap: 6px; }
+    .images { grid-template-columns: 1fr; }
+    .caption .title, .caption .meta { grid-column: 1 / -1; }
+    .caption .desc { grid-column: 1 / -1; margin-top: 8px; }
+    .project { margin-bottom: 40px; }
+  }
+
+/* ---------- Info page ---------- */
+.info-grid {
+  display: grid;
+  grid-template-columns: 20% 20% 20% 1fr;
+  padding: 36px var(--gutter) 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.info-grid .bio { padding-right: 32px; margin-left: 14px; }
+.info-grid .bio p { margin: 0 0 1.4em; max-width: 25ch; }
+.info-grid h2 { margin: 0 0 .35em; font-size: 15.5px; font-weight: 400; font-style: italic; font-family: var(--italic); }
+.info-grid .entry { margin: 0 0 1em; padding-right: 24px; }
+.info-grid .entry span { display: block; }
+.info-grid .links a { display: block; }
+.info-photo {
+  width: 39%;
+  margin: clamp(52px, 8vw, 130px) 0 0 var(--gutter);
+  --ratio: 1 / 1;
+}
+@media (max-width: 760px) {
+  .info-grid { grid-template-columns: 1fr; row-gap: 12px; }
+  .info-grid .bio p { max-width: none; }
+  .info-photo { width: calc(100% - 2 * var(--gutter)); }
+}
+
+
+/* ---------- Publications page ---------- */
+.pubs { padding-top: 36px; padding-bottom: 24px; }
+.pub { margin-bottom: 1.9em; font-size: 18px; line-height: 1.5; align-items: start; }
+.pub p { margin: 0 0 .3em; max-width: 74ch; }
+.pub .type { font-style: italic; font-family: var(--italic); }
+.pub .authors { font-size: 15px; }
+.pub .venue { font-style: italic; font-family: var(--italic); }
+.pub-note { margin-top: 3em; }
+@media (max-width: 760px) {
+  .pub > div { grid-column: 1 / -1; }
+  .pub .type { margin-bottom: .3em; }
+}
+
+
+/* ---------- Project pages ---------- */
+.project-head { padding-top: 36px; margin: 0 0 28px; }
+.project-head h1 { margin: 0; font-weight: 400; }
+.project-head .desc p { margin: 0 0 1em; }
+.project-nav { font-size: 18px; margin-top: 12px; }
+.project-nav a:last-child { grid-column: 3; }
+a.images { display: grid; }
+a.images:hover { opacity: 1; }
+@media (max-width: 760px) {
+  .project-head .title, .project-head .meta, .project-head .desc { grid-column: 1 / -1; }
+  .project-nav a:last-child { grid-column: 1 / -1; }
+}
+.press-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 40px;
+  padding: 0 var(--gutter);
+  margin: -16px 0 48px;
+}
+.press { margin: 0; }
+@media (max-width: 1100px) {
+  .press-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.press p { margin: 0 0 .35em; font-family: var(--italic); font-style: italic; font-size: 22px; line-height: 1.3; }
+.press cite { font-style: normal; font-size: 17px; }
+@media (max-width: 760px) {
+  .press-list { grid-template-columns: 1fr; gap: 24px; }
+  .press p { font-size: 20px; }
+}
+
+/* Project write-up equations (KaTeX) */
+.math-list { margin: -16px 0 48px; }
+.math-row { align-items: center; padding: 10px var(--gutter); border-top: 1px solid rgba(0,0,0,.08); }
+.math-row:first-child { border-top: 0; padding-bottom: 14px; }
+.math-title { margin: 0; font-size: 18px; font-weight: 400; font-family: var(--italic); font-style: italic; }
+.math-label { font-size: 15px; padding-right: 24px; }
+.math-eq { overflow-x: auto; }
+.math-eq .katex-display { margin: 0; text-align: left; }
+.math-eq .katex-display > .katex { text-align: left; font-size: 1.2em; }
+@media (max-width: 760px) {
+  .math-row > div:empty { display: none; }
+  .math-row > * { grid-column: 1 / -1; }
+  .math-label { margin-bottom: 4px; }
+}
+
+/* Italics inside titles and body text use the real italic face */
+.desc em, .pub em, .title em { font-family: var(--italic); font-style: italic; }
+.signature { margin-top: 1.4em; }
+
+.more-to-come { margin: 0 0 32px; font-size: 18px; }
+.more-to-come p { margin: 0; font-family: var(--italic); font-style: italic; }
+@media (max-width: 760px) {
+  .more-to-come > div:empty { display: none; }
+  .more-to-come p { grid-column: 1 / -1; }
+}
