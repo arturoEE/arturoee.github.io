@@ -76,7 +76,7 @@ const projects = [
   },
   {
     title: "M3/M4 MacBook Pro", slug: "macbook-pro",
-    year: "2023–2024", category: "Battery Life",
+    year: "2022–2023", category: "Battery Life",
     description: "Responsible Engineer for Battery Life / Power for the MacBook Pro. System Power Lead for Mac programs.",
     quotes: [
       { text: "MacBook Pro M3 battery life tested — this blows everything else away", source: "Tom's Guide",
