@@ -16,5 +16,4 @@ document.getElementById("site-header").innerHTML = `
 document.getElementById("site-footer").innerHTML = `
   <a href="${SITE.email}">Email Me! ${arrow}</a>
   <a href="${SITE.linkedin}" target="_blank" rel="noopener">Linkedin ${arrow}</a>
-  <span>Everything is a remix.</span>
   ${onInfo ? "" : '<a class="last" href="info.html">Info</a>'}`;
