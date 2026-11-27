@@ -9,6 +9,7 @@
      (an image can override it with its own `ratio`)
    - collaborators: optional
    - details: optional list of paragraphs shown only on the project page
+   - mobileFirstOnly: true shows only the first image on phones
    - moreToCome: true adds a "More to come." note at the end of the project page
    - math: optional write-up shown below the images on the project page,
      a list of { label: "short label", tex: String.raw`LaTeX` } rows
@@ -96,7 +97,7 @@ const projects = [
       { text: "The MBP M3 Pro battery life is absolutely I N S A N E", source: "Reddit",
         href: "https://www.reddit.com/r/macbookpro/comments/1bz0iu0/the_mbp_m3_pro_battery_life_is_absolutely_i_n_s_a/" }
     ],
-    split: "1fr 1fr 1fr", ratio: "1 / 1",
+    split: "1fr 1fr 1fr", ratio: "1 / 1", mobileFirstOnly: true,
     images: [
       { src: "images/macbook-front.jpg", alt: "Space Black MacBook Pro front view" },
       { src: "images/macbook-edge.jpeg", alt: "MacBook Pro edge view" },
@@ -129,7 +130,7 @@ const listEl = document.getElementById("top");
 if (listEl) {
   listEl.innerHTML = projects.map(p => `
   <section class="project" style="--split:${p.split}; --ratio:${p.ratio}">
-    <a class="images${p.single ? " single" : ""}" href="${p.slug}.html" aria-label="${esc(p.title)}">${projectImages(p)}</a>
+    <a class="images${p.single ? " single" : ""}${p.mobileFirstOnly ? " mobile-first-only" : ""}" href="${p.slug}.html" aria-label="${esc(p.title)}">${projectImages(p)}</a>
     <div class="caption cols">
       <div class="title"><a href="${p.slug}.html">${esc(p.title)} ${projArrow}</a></div>
       ${projectMeta(p)}
@@ -167,7 +168,7 @@ if (pageEl) {
     <div class="desc"><p>${projectDesc(p)}</p>${details}</div>
   </section>
   <section class="project" style="--split:${p.split}; --ratio:${p.ratio}">
-    <div class="images">${projectImages(p)}</div>
+    <div class="images${p.mobileFirstOnly ? " mobile-first-only" : ""}">${projectImages(p)}</div>
   </section>
   ${math ? `<section class="math-list">
     ${p.mathTitle ? `<div class="math-row cols"><div></div><h2 class="math-title">${esc(p.mathTitle)}</h2></div>` : ""}${math}
