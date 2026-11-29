@@ -14,6 +14,10 @@
    - math: optional write-up shown below the images on the project page,
      a list of { label: "short label", tex: String.raw`LaTeX` } rows
      (the page must load KaTeX — see cardiff.html)
+   - writeup: optional explanation shown below the images on the project page,
+     a list of blocks: { p: "paragraph" }, { ol: ["item", ...] },
+     { tex: String.raw`LaTeX` }, { fig: "label" } (grey placeholder) or
+     { src: "images/x.png", alt: "...", caption: "optional" } once you have the image
    - quotes: optional press quotes shown only on the project page,
      e.g. { text: "...", source: "Publication", href: "https://..." }
    ------------------------------------------------------------ */
@@ -27,19 +31,39 @@ const projects = [
       { src: "images/cardiff-pcb.jpg", alt: "Cardiff chip wire-bonded to a test PCB" },
       { src: "images/cardiff-die.jpg", alt: "Close-up of the Cardiff die" }
     ],
-    mathTitle: "The Pre-Charge RC Bridge",
-    math: [
-      { label: "RC bridge", tex: String.raw`v_{out}(x) \approx 2\alpha V_{exc}\, x e^{-x}, \qquad x = \tfrac{t}{RC}, \quad x_{opt} = 1` },
-      { label: "Feedback alone can't fix noise", tex: String.raw`Y = \frac{K(\alpha + n)}{1 - K\beta} \;\Rightarrow\; \text{STF} = \text{NTF}` },
-      { label: "Keep the charge", tex: String.raw`v[n] = 2\alpha V_{exc}\, x e^{-x} + g\, e^{-x}\, v[n-1]` },
-      { label: "Steady state", tex: String.raw`v = \frac{2\alpha V_{exc}\, x e^{-x}}{1 - g\, e^{-x}}` },
-      { label: "Sample earlier", tex: String.raw`x^{*} + g\, e^{-x^{*}} = 1 \qquad (g \to 1 \Rightarrow x^{*} \to 0)` },
-      { label: "Signal", tex: String.raw`\frac{S_{pre}}{S_{RCB}} = e^{\,1 - x^{*}}` },
-      { label: "Noise", tex: String.raw`\sigma^2_{added} = \frac{kT}{C}\left(1 - e^{-2x}\right), \qquad \text{SNR} \propto \frac{\left(x e^{-x}\right)^2}{1 - e^{-2x}}` },
-      { label: "Energy", tex: String.raw`E \approx 2\, C V_{exc}^2 \left(1 - e^{-x^{*}}\right)` },
-      { label: "Figure of merit", tex: String.raw`\text{FoM} = E\,\sigma^2 \;\propto\; \frac{\left(1 - e^{-x}\right)\left(1 - e^{-2x}\right) e^{2x}}{x^2}` },
-      { label: "Limit", tex: String.raw`\lim_{g \to 1} \frac{\text{FoM}_{RCB}}{\text{FoM}_{pre}} \approx 2` },
-      { label: "Cardiff", tex: String.raw`47\,\text{pJ} \times 1.53\,\text{mmHg}^2 \approx 72\,\text{pJ}\cdot\text{mmHg}^2 \quad (>10\times \text{ Edinburgh})` }
+    writeup: [
+      { p: "Cardiff is our next-generation Bridge-to-Digital Converter (BDC) for piezo-resistive pressure sensors. Much of the architecture is based on Edinburgh, our previous generation chip." },
+      { p: "There are two core architectural differences from Edinburgh." },
+      { ol: [
+        "The gain of the capacitively degenerated dynamic amplifier has been increased significantly to minimize the IRN since pressure sensors typically have a dR/R of about 1% as opposed to the 20% in strain sensors.",
+        "Double-Settling RC Bridge is replaced with what we named the “Pre-Charge” RC Bridge."
+      ] },
+      { p: "The idea behind the Pre-Charge bridge originally came from feedback linearisation. We were looking at feedback linearisation for the Quarter RC Bridge (QRCB) case where only a single piezo-resistive sensor is available. In this case the bridge is not very linear with dR, but oversampling and adding a positive feedback dC improves the linearity but not the SNR or energy (Figure of Merit components)." },
+      { src: "images/plots/qrcb-psd.svg", alt: "Two power spectral density plots of the single sensor RC bridge. Without feedback the 2nd harmonic sits at about -32 dB; with positive feedback it drops to about -44 dB." },
+      { p: "In exploring this, we were thinking about how positive feedback might be used to improve the resolution FoM. The resolution FoM is given by:" },
+      { tex: String.raw`\text{FoM} = E \cdot \sigma^2` },
+      { p: "So in order to improve it, we need to improve SNR or reduce energy. Because the noise is added at the same point as the signal (for the RC Bridge) it is not possible without some noise-cancelling scheme. However, there is an intriguing way to reduce the energy." },
+      { p: "Instead of modulating dC and charging the bridge over again, an alternative method to achieve positive feedback is to place a charge proportional to the digital output back onto the input capacitors and charge against that." },
+      { src: "images/plots/precharge-concept.svg", alt: "Pre-Charge RC Bridge concept: a switched supply charges two variable-resistor bridge arms onto capacitors, amplifier A drives an ADC, and the ADC output goes through a G/A amplifier that places charge back on both capacitors." },
+      { p: "Two interesting things happen when you do this, the first is that you get a larger amplitude signal, and the second is that the optimal sampling point of the RC Bridge shifts earlier in time (meaning less energy!)." },
+      { src: "images/plots/prech-sine.svg", alt: "Pre-Charge bridge output for a sinusoidal input: the peak differential voltage grows from about 5.9 mV with no feedback to about 9.4 mV at a feedback gain of 0.8." },
+      { src: "images/plots/prech-settling.svg", alt: "Pre-Charge bridge settling curves versus sample time: as feedback gain rises from 0 to 0.8 the peak, the optimal sampling point, moves from t = RC to about t = 0.53 RC." },
+      { p: "The question then, is what happens to the noise? Because we are feeding back the noise from the previous sample meaning there will be some noise correlation between samples. We can solve for this by finding the fraction of variance unexplained or FVU which represents the added noise from each additional sample." },
+      { p: "The autocorrelation of white noise is:" },
+      { tex: String.raw`R_{xx}(\hat{\tau}) = 2kT\delta(0)` },
+      { p: "and the output autocorrelation of an input autocorrelation fed through some transfer function h(t) is:" },
+      { tex: String.raw`R_{yy}(\hat{\tau}) = R_{xx}(\hat{\tau})\ast h(\hat{\tau})\ast h(-\hat{\tau})` },
+      { p: "Applying the RC Bridge transfer function gives the output autocorrelation of the RC Bridge:" },
+      { tex: String.raw`R_{yy}(\hat{\tau}) = \frac{kT}{C}e^{\hat{\tau}/\tau}` },
+      { p: "The Pearson correlation coefficient follows from the autocorrelation:" },
+      { tex: String.raw`\rho(t) = \frac{\frac{kT}{C}e^{-t/(RC)}}{\frac{kT}{C}} = e^{-t/(RC)}` },
+      { p: "and from it the FVU:" },
+      { tex: String.raw`\text{FVU} = 1 - \rho^2(t) = 1-e^{-2t/(RC)}` },
+      { p: "Multiplying the FVU by the kT/C variance gives the noise added by the Pre-Charge operation as a function of the integration time:" },
+      { tex: String.raw`\sigma^2_{added}(t) = \frac{kT}{C}\cdot (1-\rho^2(t))` },
+      { tex: String.raw`v_{n,added}(t) = \sqrt{\frac{kT}{C}\cdot (1-e^{-2t/(RC)})}` },
+      { p: "Now we can plot the FoM versus feedback gain compared to the RC Bridge and DS-RC Bridge." },
+      { src: "images/plots/prech-fom.svg", alt: "Noise, signal, energy and FoM ratios of the Pre-Charge bridge against the RC bridge and the DS-RC bridge versus feedback gain. Against the DS-RC bridge the FoM ratio passes 1 at a gain of about 0.65 and reaches about 1.3 at 0.9." }
     ]
   },
   {
@@ -156,6 +180,15 @@ if (pageEl) {
         <div class="math-label">${esc(m.label)}</div>
         <div class="math-eq">${tex(m.tex)}</div>
       </div>`).join("");
+  const block = b =>
+    b.p ? `<p>${esc(b.p)}</p>`
+    : b.ol ? `<ol>${b.ol.map(li => `<li>${esc(li)}</li>`).join("")}</ol>`
+    : b.tex ? `<div class="writeup-eq">${tex(b.tex)}</div>`
+    : b.src ? `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy">${
+        b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`
+    : b.fig ? `<figure><div class="ph">${esc(b.fig)}</div></figure>`
+    : "";
+  const writeup = (p.writeup || []).map(block).join("");
   const quotes = (p.quotes || []).map(q => `
       <blockquote class="press">
         <p>“${esc(q.text)}”</p>
@@ -173,6 +206,7 @@ if (pageEl) {
   ${math ? `<section class="math-list">
     ${p.mathTitle ? `<div class="math-row cols"><div></div><h2 class="math-title">${esc(p.mathTitle)}</h2></div>` : ""}${math}
   </section>` : ""}
+  ${writeup ? `<section class="writeup cols"><div></div><div></div><div class="writeup-body">${writeup}</div></section>` : ""}
   ${quotes ? `<section class="press-list">${quotes}</section>` : ""}
   ${p.moreToCome ? `<section class="more-to-come cols"><div></div><div></div><p>More to come.</p></section>` : ""}
   <nav class="project-nav cols">

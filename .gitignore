@@ -1,2 +1,4 @@
 .DS_Store
 images/mps-original.png
+plots/.fonts/
+__pycache__/

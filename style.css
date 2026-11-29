@@ -138,7 +138,13 @@
     padding-top: 22px; padding-bottom: 22px;
     align-items: center;
   }
-  header .nav-info { color: var(--link-blue); }
+  header .current {
+    justify-self: start;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 1px 6px 2px;
+    margin: -1px -6px -2px;
+  }
 
   html, body { min-height: 100%; }
   body { display: flex; flex-direction: column; min-height: 100vh; }
@@ -182,6 +188,8 @@
     grid-template-columns: 20% 28% 1fr auto;
   }
   footer .last { justify-self: end; }
+  /* blank space at the very bottom of every page so the footer sits a bit higher */
+  body::after { content: ""; display: block; flex: none; height: 28px; }
 
   /* phones: stack everything */
   @media (max-width: 760px) {
@@ -208,6 +216,7 @@
 .info-grid .entry span { display: block; }
 .info-grid .entry .honors { font-size: 13.5px; }
 .info-grid .links a { display: block; }
+.info-grid h2.subsection { margin-top: 1.6em; }
 .info-photo {
   width: 39%;
   margin: 36px 0 0 var(--gutter);
@@ -284,8 +293,26 @@ a.images:hover { opacity: 1; }
 .signature { margin-top: 1.4em; }
 /* note pages: smaller body text, title stays 18px */
 .note .meta,
-.note .desc { font-size: 15.5px; line-height: 1.45; }
+.note .desc { font-size: 15.5px; line-height: 1.55; }
+.note .desc p { margin: 0 0 1.4em; }
 
+/* ---------- Project write-up (e.g. Cardiff) ---------- */
+.writeup { margin: -16px 0 40px; }
+.writeup-body { font-size: 15.5px; line-height: 1.55; max-width: 74ch; }
+.writeup-body p { margin: 0 0 1.4em; }
+.writeup-body ol { margin: 0 0 1.4em; padding-left: 1.3em; }
+.writeup-body li { margin-bottom: .5em; }
+.writeup-body figure { margin: 0 0 1.4em; }
+.writeup-body figure .ph { --ratio: 16 / 10; }
+.writeup-body figure img { display: block; width: 100%; height: auto; }
+.writeup-body figcaption { margin-top: .4em; font-size: 13.5px; }
+.writeup-eq { margin: 0 0 1.4em; overflow-x: auto; }
+.writeup-eq .katex-display { margin: 0; text-align: left; }
+.writeup-eq .katex-display > .katex { text-align: left; font-size: 1.2em; }
+@media (max-width: 760px) {
+  .writeup > div:empty { display: none; }
+  .writeup-body { grid-column: 1 / -1; }
+}
 .more-to-come { margin: 0 0 32px; font-size: 18px; }
 .more-to-come p { margin: 0; font-family: var(--italic); font-style: italic; }
 @media (max-width: 760px) {
